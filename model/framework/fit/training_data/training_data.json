@@ -1,0 +1,40 @@
+{
+  "eos_id": "eos11sm",
+  "slug": "known-antibiotic-resemblance",
+  "task": "Annotation",
+  "subtask": "Activity prediction",
+  "ml_task": "classification",
+  "status": "extracted",
+  "caveat": "The score means resemblance to known antibiotics, not activity. The 0s are ChEMBL 36 compounds assumed not to be antibiotics: 455 share the connectivity (first InChIKey block) of a listed antibiotic, so they are stereoisomers or other variants of it.",
+  "licence_note": "The 591 reference antibiotics come from a list compiled from AntibioticDB and the Collins lab (MIT), as the model metadata states. The 59,115 negatives are ChEMBL 36 structures. The October record found no licence statement.",
+  "label_origin": "membership",
+  "negatives": "borrowed",
+  "training_subset": "full",
+  "data_match": "exact",
+  "endpoints": [
+    {
+      "name": "abx_score",
+      "status": "extracted",
+      "file": "data/abx_score.csv",
+      "n_rows": 59706,
+      "n_positives": 591,
+      "label_type": "binary",
+      "label_rule": "1: in the list of known antibiotics; 0: compound sampled from ChEMBL 36, matched to the antibiotics on molecular weight, logP, rotatable bonds and hydrogen bond acceptors and donors",
+      "n_excluded": 0,
+      "n_dropped": 47,
+      "n_unparseable_smiles": 0,
+      "source": "https://github.com/ersilia-os/eos11sm/blob/43ce5bf5e743ad8753466db450103d2a41791919/model/framework/fit/results/00_abx_compounds.csv",
+      "source_key": "column smiles (label 1), followed by column smiles of results/03_non_abx_compounds.csv in the same folder and commit (label 0)",
+      "data_license": "NOASSERTION",
+      "data_license_basis": "unrecorded",
+      "confidence": "high",
+      "evidence": "fit/src/00 to 04 of eos11sm at the pinned commit. The five fingerprint files in model/checkpoints are bit-identical to ones rebuilt from the 591 positives; refitting 04_logistic_regression.py on the stored file gives the shipped coefficients (within 2e-9) and cross-validation scores.",
+      "note": "The list of antibiotics has 638 rows (https://eosvc-models-public.s3.amazonaws.com/eos11sm/model/framework/fit/data/20251113_List%20of%20antibiotics_2025(Combined).csv); after Ersilia's standardisation, 20 could not be processed, 24 fell outside 100 to 1500 Da and 3 were duplicates. The SMILES are the standardised ones. The 591 positives are also the reference set that the model searches when it runs. Inputs of the logistic regression are the Tanimoto similarities to the nearest references in five fingerprints; for the positives the compound itself was skipped. All rows trained the weights; there is no held-out test set. n_dropped counts the antibiotic list only."
+    }
+  ],
+  "migration": {
+    "from": "October 2026 collection record (README, manifest.csv and coverage.csv)",
+    "collected": "October 2026",
+    "converted": "2026-12-28"
+  }
+}
